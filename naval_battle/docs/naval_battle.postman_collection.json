@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "naval_battle API",
+    "description": "Colección de endpoints de naval_battle. Incluye variable baseUrl.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /hello",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/hello",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hello"
+          ]
+        },
+        "description": "Devuelve {\"message\": \"Hello world\"}"
+      },
+      "response": []
+    },
+    {
+      "name": "POST /battle/admin/tipos-barco",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"name\": \"Portaavion\",\n    \"size\": 5\n  },\n  {\n    \"name\": \"Submarino\",\n    \"size\": 3\n  }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/battle/admin/tipos-barco",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "battle",
+            "admin",
+            "tipos-barco"
+          ]
+        },
+        "description": "Configura tipos de barco disponibles."
+      },
+      "response": []
+    },
+    {
+      "name": "POST /battle/admin/tablero-size",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/battle/admin/tablero-size?size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "battle",
+            "admin",
+            "tablero-size"
+          ],
+          "query": [
+            { "key": "size", "value": "10" }
+          ]
+        },
+        "description": "Configura tamaño del tablero (5-20)."
+      },
+      "response": []
+    },
+    {
+      "name": "POST /battle/juego/start",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jugador1_name\": \"Alice\",\n  \"jugador2_name\": \"Bob\",\n  \"config_barcos\": {\n    \"Portaavion\": 1,\n    \"Submarino\": 2\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/battle/juego/start",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "battle",
+            "juego",
+            "start"
+          ]
+        },
+        "description": "Inicia un juego y devuelve game_id y turno inicial."
+      },
+      "response": []
+    },
+    {
+      "name": "POST /battle/juego/disparar-xy",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"game_id\": 1,\n  \"jugador_id\": 1,\n  \"x\": 0,\n  \"y\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/battle/juego/disparar-xy",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "battle",
+            "juego",
+            "disparar-xy"
+          ]
+        },
+        "description": "Dispara por coordenadas x,y."
+      },
+      "response": []
+    },
+    {
+      "name": "GET /battle/juego/estado/{game_id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/battle/juego/estado/:game_id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "battle",
+            "juego",
+            "estado",
+            ":game_id"
+          ],
+          "variable": [
+            { "key": "game_id", "value": "1" }
+          ]
+        },
+        "description": "Obtiene estado resumido del juego."
+      },
+      "response": []
+    },
+    {
+      "name": "GET /battle/juego/board/{game_id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/battle/juego/board/:game_id?viewer_id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "battle",
+            "juego",
+            "board",
+            ":game_id"
+          ],
+          "query": [
+            { "key": "viewer_id", "value": "1" }
+          ],
+          "variable": [
+            { "key": "game_id", "value": "1" }
+          ]
+        },
+        "description": "Devuelve tablero ASCII del oponente para el viewer_id. Marcadores: □ = no disparado, - = miss, X = hit."
+      },
+      "response": []
+    }
+  ]
+}
